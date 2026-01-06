@@ -1,0 +1,77 @@
+========================================================================
+       KÜTÜPHANE YÖNETİM SİSTEMİ - KURULUM VE ÇALIŞTIRMA KILAVUZU
+========================================================================
+Öğrenci Adı Soyadı : Muammer Ali Arpa
+Öğrenci Numarası   : 23060488
+Ders Adı           : Veritabanı Yönetim Sistemleri
+========================================================================
+
+Bu proje Python (PyQt6) ve PostgreSQL kullanılarak geliştirilmiştir.
+Projeyi sorunsuz çalıştırmak için lütfen aşağıdaki adımları sırasıyla uygulayınız.
+
+------------------------------------------------------------------------
+ADIM 1: GEREKLİ KÜTÜPHANELERİN YÜKLENMESİ
+------------------------------------------------------------------------
+Projenin çalışması için gerekli olan Python kütüphaneleri (PyQt6, pandas, vb.)
+'requirements.txt' dosyasında belirtilmiştir.
+
+1. Terminali veya Komut İstemi'ni (CMD) bu klasörde ('Uygulama' klasörü) açınız.
+2. Aşağıdaki komutu yazarak kütüphaneleri yükleyiniz:
+
+   pip install -r requirements.txt
+
+
+------------------------------------------------------------------------
+ADIM 2: VERİTABANI KURULUMU (PostgreSQL)
+------------------------------------------------------------------------
+Veritabanı tablolarını, tetikleyicileri (triggers) ve prosedürleri oluşturmak için:
+
+1. PostgreSQL'de boş bir veritabanı oluşturun (Örn: 'postgres' veya 'kutuphane_db').
+2. Proje dosyasındaki 'Veritabani' klasöründe bulunan 'kutuphane.sql' dosyasını çalıştırın.
+
+   Terminalden kurulum örneği:
+   psql -U postgres -d postgres -f ../Veritabani/kutuphane.sql
+
+   * Alternatif olarak pgAdmin üzerinden Query Tool açıp 'kutuphane.sql' içeriğini
+     yapıştırıp çalıştırabilirsiniz.
+
+
+------------------------------------------------------------------------
+ADIM 3: BAĞLANTI AYARLARININ YAPILMASI
+------------------------------------------------------------------------
+Projenin kendi bilgisayarınızdaki veritabanına bağlanabilmesi için:
+
+1. 'main.py' dosyasını herhangi bir metin editörü veya IDE ile açınız.
+2. Yaklaşık 22. satırda bulunan 'DB_CONFIG' bölümünü bulunuz.
+3. 'password' kısmına kendi PostgreSQL şifrenizi yazınız.
+
+   DB_CONFIG = {
+       "dbname": "postgres",  <-- Veritabanı adınız
+       "user": "postgres",    <-- Kullanıcı adınız
+       "password": "sifreniz",<-- BURAYI DÜZENLEİNİZ
+       "host": "localhost",
+       "port": "5432"
+   }
+
+
+------------------------------------------------------------------------
+ADIM 4: UYGULAMANIN ÇALIŞTIRILMASI
+------------------------------------------------------------------------
+Tüm kurulumlar tamamsa, terminalden şu komutla uygulamayı başlatabilirsiniz:
+
+   python main.py
+
+
+------------------------------------------------------------------------
+GİRİŞ BİLGİLERİ (TEST KULLANICILARI)
+------------------------------------------------------------------------
+Sistemi test etmek için veritabanına otomatik eklenen kullanıcılar:
+
+YETKİ      | KULLANICI ADI | ŞİFRE
+-----------|---------------|--------
+Yönetici   | admin         | 1234
+Personel   | memur         | 1234
+
+* Not: Yönetici tüm yetkilere sahiptir. Personel bazı kısıtlı yetkilere sahiptir.
+
+========================================================================
